@@ -29,6 +29,7 @@ import hudson.model.ManagementLink;
 @Extension
 public class SampleManagementLink extends ManagementLink {
 
+    @Override
     public String getDisplayName() {
         return "Sample management link";
     }

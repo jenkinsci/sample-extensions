@@ -29,14 +29,17 @@ import hudson.model.RootAction;
 @Extension
 public class SampleRootAction implements RootAction {
 
+    @Override
     public String getIconFileName() {
         return "terminal.png";
     }
 
+    @Override
     public String getDisplayName() {
         return "Sample root action";
     }
 
+    @Override
     public String getUrlName() {
         return "sample-root-action";
     }

@@ -30,8 +30,9 @@ import org.kohsuke.args4j.Option;
 
 /**
  * Expose bright new CLI command.
- *
- * No the command is listed on $JEKINS_URL/cli and in output of `java -jar jenkins-cli.jar -s $JENKINS_URL help`.
+ * <p>
+ * Now the command is listed on {@code $JENKINS_URL/cli} and in output of
+ * {@code java -jar jenkins-cli.jar -s $JENKINS_URL help}.
  */
 @Extension
 public class SampleCliCommand extends CLICommand {
@@ -41,7 +42,7 @@ public class SampleCliCommand extends CLICommand {
 
     @Override
     public String getShortDescription() {
-        return "Sample command dexcription";
+        return "Sample command description";
     }
 
     @Override

@@ -42,6 +42,6 @@ public class SampleRunListener extends RunListener<Run<?, ?>> {
 
     @Override
     public void onCompleted(Run<?, ?> r, TaskListener listener) {
-        LOGGER.info("onStarted " + r.getFullDisplayName());
+        LOGGER.info("onCompleted " + r.getFullDisplayName());
     }
 }

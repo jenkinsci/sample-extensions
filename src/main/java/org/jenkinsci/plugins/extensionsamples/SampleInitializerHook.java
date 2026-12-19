@@ -38,7 +38,11 @@ import org.kohsuke.accmod.restrictions.DoNotUse;
 @Restricted(DoNotUse.class)
 public class SampleInitializerHook {
 
-    private static final Logger LOGGER = Logger.getLogger(SampleRunListener.class.getName());
+    private static final Logger LOGGER = Logger.getLogger(SampleInitializerHook.class.getName());
+
+    private SampleInitializerHook() {
+        /* This utility class should not be instantiated */
+    }
 
     @Initializer(before = JOB_LOADED)
     public static void before() {

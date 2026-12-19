@@ -23,16 +23,22 @@
  */
 package org.jenkinsci.plugins.extensionsamples;
 
+import edu.umd.cs.findbugs.annotations.NonNull;
+import hudson.AbortException;
+import hudson.EnvVars;
 import hudson.Extension;
+import hudson.FilePath;
 import hudson.Launcher;
-import hudson.model.BuildListener;
-import hudson.model.AbstractBuild;
 import hudson.model.AbstractProject;
 import hudson.model.FreeStyleProject;
+import hudson.model.Run;
+import hudson.model.TaskListener;
 import hudson.tasks.BuildStepDescriptor;
 import hudson.tasks.Builder;
 
 import java.io.IOException;
+
+import jenkins.tasks.SimpleBuildStep;
 
 import org.kohsuke.accmod.Restricted;
 import org.kohsuke.accmod.restrictions.NoExternalUse;
@@ -41,7 +47,7 @@ import org.kohsuke.stapler.DataBoundConstructor;
 /**
  * Example build step.
  */
-public class SampleBuilder extends Builder {
+public class SampleBuilder extends Builder implements SimpleBuildStep {
 
     private final boolean failTheBuild;
 
@@ -51,7 +57,7 @@ public class SampleBuilder extends Builder {
     }
 
     /**
-     * Expose config for jelly as <tt>it.failTheBuild</tt>, restricting access
+     * Expose config for jelly as {@code it.failTheBuild}, restricting access
      * because this is for view only and should not be considered an API.
      */
     @Restricted(NoExternalUse.class)
@@ -60,8 +66,9 @@ public class SampleBuilder extends Builder {
     }
 
     @Override
-    public boolean perform(
-            AbstractBuild<?, ?> build, Launcher launcher, BuildListener listener
+    public void perform(
+            @NonNull Run<?, ?> run, @NonNull FilePath workspace, @NonNull EnvVars env,
+            @NonNull Launcher launcher, @NonNull TaskListener listener
     ) throws InterruptedException, IOException {
 
         // Print string to build console output.
@@ -71,17 +78,19 @@ public class SampleBuilder extends Builder {
         launcher.launch().cmds("echo", "Sample command run from build step").stdout(listener).start().join();
 
         // Write string content to job workspace on slave.
-        build.getWorkspace().child("sample.log").write("Sample contnet", "UTF-8");
+        workspace.child("sample.log").write("Sample content", "UTF-8");
 
         // Fail the build conditionally
-        return !failTheBuild;
+        if (failTheBuild) {
+            throw new AbortException("Build failed because 'failTheBuild' is set");
+        }
     }
 
     @Extension
     public static class Descriptor extends BuildStepDescriptor<Builder> {
 
         @Override
-        public String getDisplayName() {
+        public @NonNull String getDisplayName() {
             return Messages.SampleBuilder_DisplayName();
         }
 
