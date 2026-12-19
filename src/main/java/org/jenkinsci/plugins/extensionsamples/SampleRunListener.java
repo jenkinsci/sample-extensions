@@ -24,10 +24,9 @@
 package org.jenkinsci.plugins.extensionsamples;
 
 import hudson.Extension;
-import hudson.model.TaskListener;
 import hudson.model.Run;
+import hudson.model.TaskListener;
 import hudson.model.listeners.RunListener;
-
 import java.util.logging.Logger;
 
 @Extension
