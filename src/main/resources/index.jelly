@@ -1,0 +1,4 @@
+<?jelly escape-by-default='true'?>
+<div>
+    Example implementation of various extension points for demonstration purposes.
+</div>
